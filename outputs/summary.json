@@ -1,0 +1,76 @@
+{
+  "on_ball_model": {
+    "r2_out_of_match": 0.14976467967433804,
+    "n_engagements": 17051
+  },
+  "off_ball_model": {
+    "r2_out_of_match": 0.8825495719954335,
+    "n_options": 48278,
+    "marker_on_camera_share": 0.8639960230332656,
+    "median_marker_distance_m": 6.2512198758738915
+  },
+  "n_player_matches": 455,
+  "n_players_with_2plus_matches": 121,
+  "median_matches_per_player": 2.0,
+  "on_ball_role_variance_explained_by_position_group": 0.6081313373099548,
+  "placebo": {
+    "execution_per_engagement": {
+      "observed_icc": 0.04380346267797329,
+      "placebo_mean": 0.007194285775580338,
+      "placebo_p95": 0.11533761608532554,
+      "p_value": 0.25948103792415167
+    },
+    "offball_execution_per_option": {
+      "observed_icc": 0.14786703855826933,
+      "placebo_mean": 0.06744494389884403,
+      "placebo_p95": 0.16028987102457165,
+      "p_value": 0.08782435129740519
+    }
+  },
+  "placebo_per90_totals": {
+    "on_ball_execution_p90": {
+      "observed_icc": -0.0006369603536225148,
+      "placebo_mean": 0.019352816521378397,
+      "placebo_p95": 0.10671201582456473,
+      "p_value": 0.6207584830339321
+    },
+    "off_ball_execution_p90": {
+      "observed_icc": 0.18754987259142608,
+      "placebo_mean": 0.09175624917123741,
+      "placebo_p95": 0.17939544417495984,
+      "p_value": 0.04590818363273453
+    }
+  },
+  "execution_single_action_level": {
+    "on_ball_engagements": {
+      "icc_one_action": 0.0036971312975961424,
+      "icc_lo": 7.702306136944168e-05,
+      "icc_hi": 0.0070892608029143635,
+      "actions_for_target": 628.7866203589942,
+      "median_actions_per_player_match": 26.0,
+      "matches_for_target": 24.18410078303824,
+      "matches_for_target_best_case": 12.569346298259479
+    },
+    "off_ball_options": {
+      "icc_one_action": 0.004964689512494049,
+      "icc_lo": 0.0026871624190815692,
+      "icc_hi": 0.007432936302212749,
+      "actions_for_target": 467.6524185372131,
+      "median_actions_per_player_match": 79.0,
+      "matches_for_target": 5.9196508675596595,
+      "matches_for_target_best_case": 3.9441111270059825
+    }
+  },
+  "on_ball_split_half": {
+    "per90": {
+      "n_players": 82,
+      "r_half": -0.11073241388136047,
+      "r_full": -0.24904183085019668
+    },
+    "per_engagement": {
+      "n_players": 71,
+      "r_half": 0.08296361029988546,
+      "r_full": 0.15321587818987167
+    }
+  }
+}

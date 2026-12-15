@@ -1,0 +1,26 @@
+# SkillCorner data must not be committed (competition rules) - fetch with download_data.py
+data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Personal notes (video script etc.) - not part of the submission
+notes/
+
+# Editor/extension runtime files
+.github/modernize/
+.pytest_cache/
+
+# Per-action and per-player outputs are derived row by row from SkillCorner data: regenerate with run.py
+outputs/engagement_credit.csv
+outputs/offball_credit.csv
+outputs/player_ratings.csv
