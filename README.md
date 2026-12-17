@@ -58,7 +58,7 @@ Ranking defenders by balls won or value removed after a handful of matches mostl
 Requires Python 3.11+ (tested on 3.13). From a clean environment:
 
 ```bash
-git clone https://github.com/dr34m-steppin/the-role-not-the-player.git && cd the-role-not-the-player
+git clone https://github.com/dr34m-steppin/Evaluating-Defense-The-Role-Not-the-Player.git && cd Evaluating-Defense-The-Role-Not-the-Player
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
