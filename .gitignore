@@ -24,3 +24,6 @@ notes/
 outputs/engagement_credit.csv
 outputs/offball_credit.csv
 outputs/player_ratings.csv
+
+# Original exploration scripts (written against earlier code and local paths; not needed to reproduce)
+exploration/

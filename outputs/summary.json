@@ -41,6 +41,14 @@
       "p_value": 0.04590818363273453
     }
   },
+  "robustness": {
+    "off_ball_execution_per_option_without_position": {
+      "observed_icc": 0.2935423227825117,
+      "placebo_mean": 0.05994852607749416,
+      "placebo_p95": 0.15317890532487227,
+      "p_value": 0.001996007984031936
+    }
+  },
   "execution_single_action_level": {
     "on_ball_engagements": {
       "icc_one_action": 0.0036971312975961424,

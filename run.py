@@ -94,6 +94,11 @@ def main() -> None:
         "off_ball_execution_p90": icc_placebo(po, "marker_id", "defending_team_id", "denied_above_expected", apps,
                                               n=args.n_placebo, seed=args.seed, stat="per90"),
     }
+    # robustness: off-ball model without the marker's position (does apparent skill come from position?)
+    po_nopos = fit_expected_denial(po, seed=args.seed, include_position=False)
+    robustness = {"off_ball_execution_per_option_without_position": icc_placebo(
+        po_nopos, "marker_id", "defending_team_id", "denied_above_expected", apps,
+        n=args.n_placebo, seed=args.seed, stat="mean", min_actions=20)}
     log("placebos done")
     table = apply_placebo(table, placebo)
 
@@ -108,6 +113,7 @@ def main() -> None:
         "on_ball_role_variance_explained_by_position_group": role_explained_by_position(pm),
         "placebo": placebo,
         "placebo_per90_totals": placebo_totals,
+        "robustness": robustness,
         "execution_single_action_level": {
             "on_ball_engagements": action_level_icc(eng.credit_above_expected, eng.player_id, eng.match_id,
                                                     n_boot=args.n_boot_icc, seed=args.seed),
@@ -139,7 +145,7 @@ def main() -> None:
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
 
     print((out / "reliability_table.md").read_text(encoding="utf-8"))
-    print(json.dumps({k: summary[k] for k in ["placebo", "placebo_per90_totals", "execution_single_action_level",
+    print(json.dumps({k: summary[k] for k in ["placebo", "placebo_per90_totals", "robustness", "execution_single_action_level",
                                               "on_ball_role_variance_explained_by_position_group"]}, indent=1))
     log(f"done -> {out.resolve()}")
 

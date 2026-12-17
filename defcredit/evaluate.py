@@ -1,4 +1,4 @@
-"""Player ratings, reliability, placebo and match-level bootstrap."""
+"""Player ratings, split-half reliability and match-level bootstrap."""
 import numpy as np
 import pandas as pd
 
@@ -52,25 +52,6 @@ def split_half(eng: pd.DataFrame, apps: pd.DataFrame, col: str = CREDIT, min_min
         r = float(np.corrcoef(w[0], w[1])[0, 1]) if len(w) > 2 else np.nan
         out[name] = {"n_players": int(len(w)), "r_half": r, "r_full": float(2 * r / (1 + r))}
     return out
-
-
-def placebo(eng: pd.DataFrame, apps: pd.DataFrame, n: int = 200, seed: int = 0) -> dict:
-    """Shuffle which defender made each engagement, within match and team, and re-measure reliability.
-
-    If the ratings reflect individual defenders, reliability should collapse towards zero.
-    """
-    rng = np.random.default_rng(seed)
-    res = {"per90": [], "per_engagement": []}
-    groups = [idx.to_numpy() for _, idx in eng.groupby(["match_id", "team_id"]).groups.items()]
-    pid = eng.player_id.to_numpy()
-    for _ in range(n):
-        shuffled = pid.copy()
-        for idx in groups:
-            shuffled[idx] = rng.permutation(pid[idx])
-        s = split_half(eng.assign(player_id=shuffled), apps)
-        for k in res:
-            res[k].append(s[k]["r_full"])
-    return {k: {"mean": float(np.nanmean(v)), "p95": float(np.nanpercentile(v, 95))} for k, v in res.items()}
 
 
 def bootstrap_p90(eng: pd.DataFrame, apps: pd.DataFrame, n: int = 2000, seed: int = 0) -> pd.DataFrame:

@@ -40,7 +40,7 @@ The data is 20 A-League 2024/25 matches: SkillCorner dynamic events plus 10 fps 
 - **Defensive numbers stabilise almost immediately, because they describe the role.** Balls won and value denied reach 0.7 reliability within one to three matches, and so does role. Position group alone explains 61% of on-ball role.
 - **The player's own part cannot yet be told from chance.** Neither on-ball (p = 0.26) nor off-ball execution (p = 0.09) is more repeatable than shuffled labels. Net of the placebo, the point estimates imply about 27 (off-ball) and 61 (on-ball) matches to reach 0.7. The median defender here has 2.
 - **SkillCorner's own engagement flags agree.** For balls won, danger stopped or reduced, forced backward and beaten, role is repeatable (ICC 0.51 to 0.72) but execution never beats the placebo (all p > 0.15; `outputs/audit_examples.md`).
-- **"Skill" can be role in disguise.** Without the marker's position in the expected model, off-ball execution looked twice as repeatable (0.30). As a per-90 total it appears to beat the placebo (p = 0.05), most likely because the volume of options a player marks is role.
+- **"Skill" can be role in disguise.** Without the marker's position in the expected model, off-ball execution looks twice as repeatable (0.29 vs 0.15) and even beats the placebo (p = 0.002). As a per-90 total it also appears to (p = 0.05), most likely because the volume of options a player marks is role.
 
 ## Why it matters
 
@@ -68,6 +68,6 @@ python examples/audit_skillcorner_flags.py   # optional: audit SkillCorner's eng
 python -m pytest                          # optional: unit tests
 ```
 
-Outputs go to `outputs/`; seeds are fixed. Code is in `defcredit/`; `exploration/` holds robustness checks.
+Outputs go to `outputs/` (robustness checks in `summary.json`); seeds are fixed. Code is in `defcredit/`.
 
 Data © SkillCorner, from the [SkillCorner open data](https://github.com/SkillCorner/opendata) release. Code: MIT (see `LICENSE.md`).

@@ -78,9 +78,15 @@ def assign_markers(ev: pd.DataFrame, data_dir: Path) -> pd.DataFrame:
     return po.reset_index(drop=True)
 
 
-def fit_expected_denial(po: pd.DataFrame, seed: int = 0) -> pd.DataFrame:
-    X = po[NUMERIC + CATEGORICAL].copy()
-    for c in CATEGORICAL:
+def fit_expected_denial(po: pd.DataFrame, seed: int = 0, include_position: bool = True) -> pd.DataFrame:
+    """Expected denial from the situation (and, by default, the marker's position group).
+
+    include_position=False drops the marker's position from the model: the robustness check showing
+    how much apparent off-ball "skill" is really the position a player is asked to play.
+    """
+    cats = CATEGORICAL if include_position else [c for c in CATEGORICAL if c != "marker_position_group"]
+    X = po[NUMERIC + cats].copy()
+    for c in cats:
         X[c] = pd.Categorical(X[c], categories=sorted(X[c].dropna().unique()))
     y = po.denied.to_numpy()
     pred = np.full(len(po), np.nan)
