@@ -1,6 +1,6 @@
 # The Role, Not the Player: what defensive numbers actually measure
 
-*SkillCorner x PySport Analytics Cup 2.0, football track.* <!-- TODO: add YouTube link -->
+*SkillCorner x PySport Analytics Cup 2.0, football track.* **Video:** [youtu.be/Q22caBBIU48](https://youtu.be/Q22caBBIU48)
 
 ## The question
 
